@@ -10,13 +10,10 @@
  *    su valor por defecto sera de 5 minutos.
  */
 
-#include <iostream>
 #include <cstdio>
 #include <string>
 #include <chrono>
 #include <thread>
-
-using namespace std;
 
 void timer(const char *session_type, int min)
 {
@@ -30,7 +27,7 @@ void timer(const char *session_type, int min)
         printf("\r%s: %02d:%02d\033[K", session_type, min_remaining, seconds_remaining);
         fflush(stdout);
 
-        this_thread::sleep_for(chrono::seconds(1));
+        std::this_thread::sleep_for(std::chrono::seconds(1));
         total_seconds--;
     }
 }
@@ -42,13 +39,13 @@ int main(int argc, char const *argv[])
 
     if (argc == 2)
     {
-        focus_session_time = stoi(argv[1]);
+        focus_session_time = std::stoi(argv[1]);
     }
 
     if (argc == 3)
     {
-        focus_session_time = stoi(argv[1]);
-        break_time = stoi(argv[2]);
+        focus_session_time = std::stoi(argv[1]);
+        break_time = std::stoi(argv[2]);
     }
 
     timer("Focus session", focus_session_time);
